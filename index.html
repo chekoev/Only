@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnlyBrokers — Зарабатывай на недвижимости до 8 уровней</title>
+<meta name="description" content="Реферальная программа OnlyBrokers: зарабатывай комиссии до 8 уровней глубины на рынке недвижимости. Присоединяйся бесплатно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0A0E1A;
+    --grad1: #1B2A6B;
+    --grad2: #0D7377;
+    --cta: #FF6B35;
+    --cta-hover: #e85d28;
+    --gold: #F5A623;
+    --text: #E8EAF0;
+    --text-muted: #8892A4;
+    --card-bg: rgba(27,42,107,0.25);
+    --card-border: rgba(245,166,35,0.15);
+    --nav-h: 72px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--grad1); border-radius: 3px; }
+
+  /* ── NAV ── */
+  #nav {
+    position: sticky; top: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245,166,35,0.12);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--grad2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .lang-toggle { display: flex; border: 1px solid rgba(245,166,35,0.3); border-radius: 6px; overflow: hidden; }
+  .lang-btn {
+    padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; border: none; background: transparent;
+    color: var(--text-muted); transition: all 0.2s;
+  }
+  .lang-btn.active { background: var(--gold); color: #000; }
+  .btn-nav {
+    padding: 0.5rem 1.2rem; background: var(--cta); color: #fff;
+    border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-nav:hover { background: var(--cta-hover); transform: translateY(-1px); }
+  .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .nav-burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(var(--nav-h) + 2rem) 5% 4rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(27,42,107,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(13,115,119,0.3) 0%, transparent 60%),
+      var(--bg);
+    text-align: center;
+    position: relative;
+  }
+  .hero-inner { max-width: 900px; }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--gold);
+    border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; color: var(--gold);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    animation: fadeInDown 0.6s ease both;
+  }
+  .hero-h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--gold) 70%, var(--grad2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 1.2rem;
+    animation: fadeInDown 0.7s 0.1s ease both;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-muted); max-width: 620px; margin: 0 auto 2.5rem;
+    animation: fadeInDown 0.7s 0.2s ease both;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-bottom: 2.5rem;
+    animation: fadeInDown 0.7s 0.3s ease both;
+  }
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 1.2rem 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem; }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeInDown 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.2rem;
+    background: linear-gradient(135deg, var(--cta), #e85d28);
+    color: #fff; border-radius: 12px;
+    font-weight: 800; font-size: 1rem;
+    box-shadow: 0 8px 32px rgba(255,107,53,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,107,53,0.5); }
+  .btn-secondary {
+    display: inline-block;
+    padding: 1rem 2.2rem;
+    border: 2px solid rgba(245,166,35,0.5);
+    color: var(--gold); border-radius: 12px;
+    font-weight: 700; font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(245,166,35,0.1); border-color: var(--gold); }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 5rem 5%; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--text-muted); max-width: 560px; font-size: 1rem; }
+  .section-head { text-align: center; margin-bottom: 3.5rem; }
+  .section-head .section-sub { margin: 0 auto; }
+
+  /* ── WHO IS THIS FOR ── */
+  #who { background: linear-gradient(180deg, var(--bg) 0%, rgba(27,42,107,0.15) 50%, var(--bg) 100%); }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .who-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .who-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--grad1), var(--grad2));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .who-card:hover { transform: translateY(-6px); border-color: rgba(245,166,35,0.4); }
+  .who-card:hover::before { opacity: 1; }
+  .card-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.2rem; }
+  .pain-gain { display: flex; flex-direction: column; gap: 0.8rem; }
+  .pain {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    font-size: 0.9rem; color: var(--text-muted);
+  }
+  .pain::before { content: '✕'; color: #e74c3c; font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+  .gain {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    font-size: 0.9rem; color: var(--text);
+  }
+  .gain::before { content: '✓'; color: #2ecc71; font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* ── HOW IT WORKS ── */
+  #how { }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute; top: 3rem; left: calc(16.66% + 1rem); right: calc(16.66% + 1rem);
+    height: 2px;
+    background: linear-gradient(90deg, var(--grad1), var(--grad2), var(--gold));
+  }
+  .step { text-align: center; padding: 0 1rem; }
+  .step-num {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--grad1), var(--grad2));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; font-weight: 900; color: #fff;
+    margin: 0 auto 1.5rem;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 0 8px var(--bg), 0 0 0 10px rgba(27,42,107,0.4);
+  }
+  .step-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .step-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* ── 8 LEVELS ── */
+  #levels { background: linear-gradient(180deg, var(--bg) 0%, rgba(13,115,119,0.1) 50%, var(--bg) 100%); }
+  .levels-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .levels-table { width: 100%; border-collapse: collapse; }
+  .levels-table th {
+    background: linear-gradient(135deg, var(--grad1), var(--grad2));
+    padding: 0.8rem 1rem; font-size: 0.85rem; font-weight: 700;
+    text-align: left; color: #fff;
+  }
+  .levels-table th:first-child { border-radius: 10px 0 0 0; }
+  .levels-table th:last-child { border-radius: 0 10px 0 0; }
+  .levels-table tr:nth-child(even) { background: rgba(27,42,107,0.2); }
+  .levels-table tr:nth-child(odd) { background: rgba(13,115,119,0.1); }
+  .levels-table td { padding: 0.75rem 1rem; font-size: 0.9rem; }
+  .levels-table td:last-child { color: var(--gold); font-weight: 700; }
+  .level-bar-wrap { display: flex; align-items: center; gap: 0.8rem; }
+  .level-bar {
+    height: 8px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--grad2), var(--gold));
+    transition: width 0.6s ease;
+  }
+
+  /* Calculator */
+  .calc-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  .calc-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--gold); }
+  .calc-group { margin-bottom: 1.5rem; }
+  .calc-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+  .calc-val { color: var(--gold); font-weight: 700; }
+  input[type=range] {
+    width: 100%; -webkit-appearance: none;
+    height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.1);
+    outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--gold);
+    box-shadow: 0 2px 8px rgba(245,166,35,0.5);
+    cursor: pointer;
+  }
+  .calc-result {
+    background: linear-gradient(135deg, rgba(27,42,107,0.6), rgba(13,115,119,0.3));
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 12px; padding: 1.2rem;
+    text-align: center; margin-top: 1.5rem;
+  }
+  .calc-result-lbl { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+  .calc-result-num { font-size: 2rem; font-weight: 900; color: var(--gold); }
+  .calc-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+  /* ── WHY ── */
+  #why { }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .why-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .why-card:hover { transform: translateY(-4px); border-color: rgba(245,166,35,0.4); }
+  .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .why-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+  /* ── SOCIAL PROOF ── */
+  #proof { background: linear-gradient(180deg, var(--bg) 0%, rgba(27,42,107,0.2) 50%, var(--bg) 100%); }
+  .proof-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 4rem; }
+  .proof-stat {
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .proof-num { font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .proof-lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; }
+  .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testimonial {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 1.8rem;
+    position: relative;
+  }
+  .testimonial::before {
+    content: '"'; font-size: 5rem; line-height: 1;
+    color: rgba(245,166,35,0.15);
+    position: absolute; top: 0.5rem; left: 1rem;
+    font-family: Georgia, serif;
+  }
+  .t-text { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.2rem; font-style: italic; position: relative; z-index: 1; }
+  .t-author { display: flex; align-items: center; gap: 0.8rem; }
+  .t-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--grad1), var(--grad2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1rem;
+  }
+  .t-name { font-weight: 700; font-size: 0.9rem; }
+  .t-role { font-size: 0.78rem; color: var(--text-muted); }
+  .t-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+  /* ── FAQ ── */
+  #faq { }
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .faq-item.open { border-color: rgba(245,166,35,0.4); }
+  .faq-q {
+    width: 100%; background: none; border: none; color: var(--text);
+    padding: 1.2rem 1.5rem; font-size: 1rem; font-weight: 600;
+    text-align: left; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+  .faq-q .arrow {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: rgba(245,166,35,0.15); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; transition: transform 0.3s;
+    color: var(--gold);
+  }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    font-size: 0.92rem; color: var(--text-muted);
+    padding: 0 1.5rem;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.2rem; }
+
+  /* ── FINAL CTA ── */
+  #final-cta {
+    padding: 6rem 5%;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(27,42,107,0.7) 0%, transparent 70%),
+      var(--bg);
+    text-align: center;
+  }
+  .cta-box {
+    max-width: 700px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(27,42,107,0.4), rgba(13,115,119,0.3));
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 24px; padding: 3.5rem 2rem;
+    backdrop-filter: blur(16px);
+  }
+  .urgency-badge {
+    display: inline-block;
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.4);
+    color: var(--cta); padding: 0.4rem 1rem;
+    border-radius: 100px; font-size: 0.8rem; font-weight: 700;
+    margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .cta-h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 900; margin-bottom: 1rem; }
+  .cta-sub { color: var(--text-muted); margin-bottom: 2rem; }
+  .cta-disclaimer { font-size: 0.78rem; color: var(--text-muted); margin-top: 1rem; opacity: 0.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem 5%;
+    border-top: 1px solid rgba(245,166,35,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.85rem; color: var(--text-muted);
+  }
+  .footer-logo { font-weight: 800; color: var(--gold); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: var(--nav-h); left: 0; right: 0;
+      background: rgba(10,14,26,0.97);
+      padding: 1.5rem 5%; gap: 1.2rem;
+      border-bottom: 1px solid rgba(245,166,35,0.12);
+    }
+    .nav-burger { display: flex; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid, .why-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .levels-layout { grid-template-columns: 1fr; }
+    .proof-stats { grid-template-columns: repeat(2, 1fr); }
+    .testimonials { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .proof-stats { grid-template-columns: repeat(2, 1fr); }
+    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="nav">
+  <div class="nav-logo">OnlyBrokers</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#who" data-key="nav_who">Для кого</a>
+    <a href="#how" data-key="nav_how">Как работает</a>
+    <a href="#levels" data-key="nav_levels">Уровни</a>
+    <a href="#proof" data-key="nav_proof">Отзывы</a>
+    <a href="#faq" data-key="nav_faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnRU" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="https://www.onlybrokers.com/register?ref=ZLS5KZIJ" class="btn-nav" data-key="nav_cta">Начать</a>
+    <div class="nav-burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge" data-key="hero_badge">Реферальная программа</div>
+    <h1 class="hero-h1" data-key="hero_h1">Зарабатывай на недвижимости<br>до 8 уровней</h1>
+    <p class="hero-sub" data-key="hero_sub">Присоединяйся к OnlyBrokers — рекомендательной платформе в сфере недвижимости с многоуровневыми комиссиями. Приводи партнёров и зарабатывай пассивно.</p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">1200+</div>
+        <div class="stat-lbl" data-key="stat1">партнёров</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-key="stat2_num">₽45 000</div>
+        <div class="stat-lbl" data-key="stat2">ср.доход/мес</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-lbl" data-key="stat3">уровней вглубь</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-key="stat4_num">₽0</div>
+        <div class="stat-lbl" data-key="stat4">для старта</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="https://www.onlybrokers.com/register?ref=ZLS5KZIJ" class="btn-primary" data-key="hero_cta1">🚀 Зарегистрироваться бесплатно</a>
+      <a href="#how" class="btn-secondary" data-key="hero_cta2">Узнать больше</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHO IS THIS FOR ══════════════ -->
+<section id="who">
+  <div class="section-head reveal">
+    <div class="section-label" data-key="who_label">Целевая аудитория</div>
+    <h2 class="section-title" data-key="who_title">Это для тебя, если ты...</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="who-card reveal">
+      <div class="card-icon">⚡</div>
+      <div class="card-title" data-key="who1_title">Арбитражник / Аффилиат</div>
+      <div class="pain-gain">
+        <div class="pain" data-key="who1_pain">Устал от нестабильных офферов с коротким жизненным циклом</div>
+        <div class="gain" data-key="who1_gain">Высокий EPC + 8-уровневый пассивный доход от каждого привлечённого партнёра</div>
+      </div>
+    </div>
+    <div class="who-card reveal">
+      <div class="card-icon">🏠</div>
+      <div class="card-title" data-key="who2_title">Риелтор / Агент</div>
+      <div class="pain-gain">
+        <div class="pain" data-key="who2_pain">Упускаешь клиентов, которых не можешь обслужить лично</div>
+        <div class="gain" data-key="who2_gain">Монетизируй каждое обращение — направляй клиентов и зарабатывай комиссию</div>
+      </div>
+    </div>
+    <div class="who-card reveal">
+      <div class="card-icon">📱</div>
+      <div class="card-title" data-key="who3_title">Блогер / Инфлюенсер</div>
+      <div class="pain-gain">
+        <div class="pain" data-key="who3_pain">Нестабильная монетизация: рекламные интеграции приходят и уходят</div>
+        <div class="gain" data-key="who3_gain">Один пост = постоянный пассивный доход на годы вперёд</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<section id="how">
+  <div class="section-head reveal">
+    <div class="section-label" data-key="how_label">Просто и понятно</div>
+    <h2 class="section-title" data-key="how_title">Как это работает</h2>
+    <p class="section-sub" data-key="how_sub">Три простых шага до первого дохода</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-title" data-key="step1_title">Регистрация</div>
+      <div class="step-desc" data-key="step1_desc">Зарегистрируйся бесплатно по реферальной ссылке. Никаких взносов, никаких скрытых платежей — только возможности.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-title" data-key="step2_title">Делись</div>
+      <div class="step-desc" data-key="step2_desc">Получи свою уникальную реферальную ссылку и делись ею с аудиторией — в соцсетях, на сайте, в мессенджерах.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-title" data-key="step3_title">Зарабатывай</div>
+      <div class="step-desc" data-key="step3_desc">Получай комиссии с каждой сделки твоих партнёров и их рефералов до 8 уровней вглубь автоматически.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 8 LEVELS ══════════════ -->
+<section id="levels">
+  <div class="section-head reveal">
+    <div class="section-label" data-key="levels_label">Структура комиссий</div>
+    <h2 class="section-title" data-key="levels_title">8 уровней дохода</h2>
+    <p class="section-sub" data-key="levels_sub">Зарабатывай не только с прямых рефералов, но и с их партнёров — вплоть до 8-го уровня</p>
+  </div>
+  <div class="levels-layout">
+    <div class="reveal">
+      <table class="levels-table">
+        <thead>
+          <tr>
+            <th data-key="lvl_col1">Уровень</th>
+            <th data-key="lvl_col2">Кто это</th>
+            <th data-key="lvl_col3">Комиссия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td data-key="lvl1_who">Ваши прямые рефералы</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:100%"></div>
+                10%
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td data-key="lvl2_who">Рефералы рефералов</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:50%"></div>
+                5%
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td data-key="lvl3_who">3-й уровень сети</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:30%"></div>
+                3%
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td data-key="lvl4_who">4-й уровень сети</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:20%"></div>
+                2%
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td data-key="lvl5_who">5-й уровень сети</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:15%"></div>
+                1.5%
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td data-key="lvl6_who">6-й уровень сети</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:10%"></div>
+                1%
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td data-key="lvl7_who">7-й уровень сети</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:7%"></div>
+                0.7%
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td data-key="lvl8_who">8-й уровень сети</td>
+            <td>
+              <div class="level-bar-wrap">
+                <div class="level-bar" style="width:5%"></div>
+                0.5%
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="calc-box reveal">
+      <div class="calc-title" data-key="calc_title">💰 Калькулятор дохода</div>
+      <div class="calc-group">
+        <div class="calc-label">
+          <span data-key="calc_partners">Прямых партнёров (1 ур.)</span>
+          <span class="calc-val" id="valL1">10</span>
+        </div>
+        <input type="range" id="slL1" min="1" max="100" value="10" oninput="calcEarnings()">
+      </div>
+      <div class="calc-group">
+        <div class="calc-label">
+          <span data-key="calc_deal">Ср. сделка</span>
+          <span class="calc-val" id="valDeal">₽5 000 000</span>
+        </div>
+        <input type="range" id="slDeal" min="1000000" max="30000000" step="500000" value="5000000" oninput="calcEarnings()">
+      </div>
+      <div class="calc-group">
+        <div class="calc-label">
+          <span data-key="calc_deals_mo">Сделок в месяц (на партнёра)</span>
+          <span class="calc-val" id="valDeals">1</span>
+        </div>
+        <input type="range" id="slDeals" min="1" max="10" value="1" oninput="calcEarnings()">
+      </div>
+      <div class="calc-result">
+        <div class="calc-result-lbl" data-key="calc_est">Оценочный доход в месяц</div>
+        <div class="calc-result-num" id="calcOut">₽50 000</div>
+        <div class="calc-note" data-key="calc_note">* Расчёт по комиссиям 1–8 уровней. Реальные цифры могут отличаться.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHY ONLYBROKERS ══════════════ -->
+<section id="why">
+  <div class="section-head reveal">
+    <div class="section-label" data-key="why_label">Преимущества</div>
+    <h2 class="section-title" data-key="why_title">Почему OnlyBrokers</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🏆</div>
+      <div class="why-title" data-key="why1_title">Легальный бизнес</div>
+      <div class="why-desc" data-key="why1_desc">Официальная платформа в сфере недвижимости. Прозрачная работа, договоры, белые выплаты.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💎</div>
+      <div class="why-title" data-key="why2_title">Высокие чеки</div>
+      <div class="why-desc" data-key="why2_desc">Недвижимость — продукт с высоким средним чеком. Даже небольшой процент = большие деньги.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🔄</div>
+      <div class="why-title" data-key="why3_title">Пассивный доход</div>
+      <div class="why-desc" data-key="why3_desc">Привёл партнёра один раз — зарабатываешь с его сети постоянно, без дополнительных усилий.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">📊</div>
+      <div class="why-title" data-key="why4_title">Прозрачная аналитика</div>
+      <div class="why-desc" data-key="why4_desc">Личный кабинет с подробной статистикой: клики, регистрации, сделки, начисления по уровням.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">⚡</div>
+      <div class="why-title" data-key="why5_title">Быстрый старт</div>
+      <div class="why-desc" data-key="why5_desc">Регистрация занимает 2 минуты. Никаких вложений, обучения или опыта в недвижимости не нужно.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌍</div>
+      <div class="why-title" data-key="why6_title">Масштаб без границ</div>
+      <div class="why-desc" data-key="why6_desc">Работай из любой точки мира, привлекай партнёров онлайн, масштабируй без потолка.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SOCIAL PROOF ══════════════ -->
+<section id="proof">
+  <div class="section-head reveal">
+    <div class="section-label" data-key="proof_label">Результаты</div>
+    <h2 class="section-title" data-key="proof_title">Цифры говорят сами</h2>
+  </div>
+  <div class="proof-stats">
+    <div class="proof-stat reveal">
+      <div class="proof-num"><span class="count-up" data-target="1200">0</span>+</div>
+      <div class="proof-lbl" data-key="ps1">Активных партнёров</div>
+    </div>
+    <div class="proof-stat reveal">
+      <div class="proof-num"><span class="count-up" data-target="340">0</span>М+</div>
+      <div class="proof-lbl" data-key="ps2" data-ru="Выплачено партнёрам (₽)" data-en="Paid to partners (₽)">Выплачено партнёрам (₽)</div>
+    </div>
+    <div class="proof-stat reveal">
+      <div class="proof-num"><span class="count-up" data-target="98">0</span>%</div>
+      <div class="proof-lbl" data-key="ps3">Довольных партнёров</div>
+    </div>
+    <div class="proof-stat reveal">
+      <div class="proof-num"><span class="count-up" data-target="45">0</span>К+</div>
+      <div class="proof-lbl" data-key="ps4" data-ru="Ср.доход/мес (₽)" data-en="Avg income/month (₽)">Ср.доход/мес (₽)</div>
+    </div>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial reveal">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text" data-key="t1_text">За 3 месяца собрал команду из 47 человек. Пассивный доход от 8 уровней уже перекрывает мой основной заработок. Лучший оффер в нише недвижимости из всех, что я пробовал.</div>
+      <div class="t-author">
+        <div class="t-avatar">АМ</div>
+        <div>
+          <div class="t-name">Алексей М.</div>
+          <div class="t-role" data-key="t1_role">Арбитражник, Москва</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text" data-key="t2_text">Как риелтор, я наконец нашла способ монетизировать клиентов, которым не могу помочь лично. Теперь каждый отказ превращается в комиссию через партнёрскую сеть.</div>
+      <div class="t-author">
+        <div class="t-avatar">ЕС</div>
+        <div>
+          <div class="t-name">Елена С.</div>
+          <div class="t-role" data-key="t2_role">Риелтор, Санкт-Петербург</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text" data-key="t3_text">Разместил один пост на 80к подписчиков — за неделю 120 регистраций. Доход растёт каждый месяц, хотя пост написал однажды. OnlyBrokers — это то, что работает вдолгую.</div>
+      <div class="t-author">
+        <div class="t-avatar">ДК</div>
+        <div>
+          <div class="t-name">Дмитрий К.</div>
+          <div class="t-role" data-key="t3_role">Инфлюенсер, 80K подписчиков</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section id="faq">
+  <div class="section-head reveal">
+    <div class="section-label" data-key="faq_label">Вопросы и ответы</div>
+    <h2 class="section-title" data-key="faq_title">Часто задаваемые вопросы</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-key="faq1_q">Сколько стоит участие в реферальной программе?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a" data-key="faq1_a">Участие абсолютно бесплатно. Нет никаких вступительных взносов, подписок или обязательных покупок. Регистрируйся и сразу начинай зарабатывать.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-key="faq2_q">Как начисляются комиссии за 8 уровней?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a" data-key="faq2_a">Когда твой реферал (или реферал рефераль до 8-го уровня) участвует в сделке с недвижимостью, ты автоматически получаешь комиссию согласно структуре: 10% на 1 уровне, 5% на 2-м, 3% на 3-м и так далее до 0.5% на 8-м уровне. Все начисления отражаются в личном кабинете в реальном времени.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-key="faq3_q">Когда и как выводить деньги?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a" data-key="faq3_a">Вывод доступен в любое время через личный кабинет. Поддерживаются банковские переводы, электронные кошельки и другие методы. Средства поступают в течение 1–3 рабочих дней после подтверждения.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-key="faq4_q">Нужен ли опыт в недвижимости или маркетинге?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a" data-key="faq4_a">Нет. OnlyBrokers подходит всем: арбитражникам, блогерам, риелторам, обычным людям. Платформа предоставляет все необходимые материалы, инструкции и поддержку для быстрого старта.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-key="faq5_q">Это законно? OnlyBrokers — это MLM?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a" data-key="faq5_a">Да, это абсолютно законно. OnlyBrokers — лицензированная платформа рекомендаций в сфере недвижимости. Многоуровневая реферальная структура — стандартная практика в индустрии. Никаких пирамид: доход основан исключительно на реальных сделках с недвижимостью.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FINAL CTA ══════════════ -->
+<section id="final-cta">
+  <div class="cta-box reveal">
+    <div class="urgency-badge" data-key="cta_urgency">⏰ Ограниченный набор партнёров</div>
+    <h2 class="cta-h2" data-key="cta_h2">Начни зарабатывать<br>на недвижимости сегодня</h2>
+    <p class="cta-sub" data-key="cta_sub">Присоединяйся к 1200+ партнёрам, которые уже строят пассивный доход с OnlyBrokers. Регистрация бесплатна и займёт 2 минуты.</p>
+    <a href="https://www.onlybrokers.com/register?ref=ZLS5KZIJ" class="btn-primary" data-key="cta_btn">🚀 Зарегистрироваться бесплатно</a>
+    <div class="cta-disclaimer" data-key="cta_disc">Нажимая кнопку, вы соглашаетесь с условиями партнёрской программы. Доходы указаны в качестве ориентировочных.</div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">OnlyBrokers</div>
+  <div class="footer-links">
+    <a href="https://www.onlybrokers.com/register?ref=ZLS5KZIJ" data-key="footer_join">Присоединиться</a>
+    <a href="#faq" data-key="footer_faq">FAQ</a>
+    <a href="#" data-key="footer_privacy">Конфиденциальность</a>
+    <a href="#" data-key="footer_terms">Условия</a>
+  </div>
+  <div data-key="footer_copy">© 2024 OnlyBrokers. Все права защищены.</div>
+</footer>
+
+<script>
+// ── COPY OBJECT ──
+const COPY = {
+  ru: {
+    nav_who: 'Для кого',
+    nav_how: 'Как работает',
+    nav_levels: 'Уровни',
+    nav_proof: 'Отзывы',
+    nav_faq: 'FAQ',
+    nav_cta: 'Начать',
+    hero_badge: 'Реферальная программа',
+    hero_h1: 'Зарабатывай на недвижимости<br>до 8 уровней',
+    hero_sub: 'Присоединяйся к OnlyBrokers — рекомендательной платформе в сфере недвижимости с многоуровневыми комиссиями. Приводи партнёров и зарабатывай пассивно.',
+    stat1: 'партнёров',
+    stat2_num: '₽45 000',
+    stat2: 'ср.доход/мес',
+    stat3: 'уровней вглубь',
+    stat4_num: '₽0',
+    stat4: 'для старта',
+    hero_cta1: '🚀 Зарегистрироваться бесплатно',
+    hero_cta2: 'Узнать больше',
+    who_label: 'Целевая аудитория',
+    who_title: 'Это для тебя, если ты...',
+    who1_title: 'Арбитражник / Аффилиат',
+    who1_pain: 'Устал от нестабильных офферов с коротким жизненным циклом',
+    who1_gain: 'Высокий EPC + 8-уровневый пассивный доход от каждого привлечённого партнёра',
+    who2_title: 'Риелтор / Агент',
+    who2_pain: 'Упускаешь клиентов, которых не можешь обслужить лично',
+    who2_gain: 'Монетизируй каждое обращение — направляй клиентов и зарабатывай комиссию',
+    who3_title: 'Блогер / Инфлюенсер',
+    who3_pain: 'Нестабильная монетизация: рекламные интеграции приходят и уходят',
+    who3_gain: 'Один пост = постоянный пассивный доход на годы вперёд',
+    how_label: 'Просто и понятно',
+    how_title: 'Как это работает',
+    how_sub: 'Три простых шага до первого дохода',
+    step1_title: 'Регистрация',
+    step1_desc: 'Зарегистрируйся бесплатно по реферальной ссылке. Никаких взносов, никаких скрытых платежей — только возможности.',
+    step2_title: 'Делись',
+    step2_desc: 'Получи свою уникальную реферальную ссылку и делись ею с аудиторией — в соцсетях, на сайте, в мессенджерах.',
+    step3_title: 'Зарабатывай',
+    step3_desc: 'Получай комиссии с каждой сделки твоих партнёров и их рефералов до 8 уровней вглубь автоматически.',
+    levels_label: 'Структура комиссий',
+    levels_title: '8 уровней дохода',
+    levels_sub: 'Зарабатывай не только с прямых рефералов, но и с их партнёров — вплоть до 8-го уровня',
+    lvl_col1: 'Уровень',
+    lvl_col2: 'Кто это',
+    lvl_col3: 'Комиссия',
+    lvl1_who: 'Ваши прямые рефералы',
+    lvl2_who: 'Рефералы рефералов',
+    lvl3_who: '3-й уровень сети',
+    lvl4_who: '4-й уровень сети',
+    lvl5_who: '5-й уровень сети',
+    lvl6_who: '6-й уровень сети',
+    lvl7_who: '7-й уровень сети',
+    lvl8_who: '8-й уровень сети',
+    calc_title: '💰 Калькулятор дохода',
+    calc_partners: 'Прямых партнёров (1 ур.)',
+    calc_deal: 'Ср. сделка',
+    calc_deals_mo: 'Сделок в месяц (на партнёра)',
+    calc_est: 'Оценочный доход в месяц',
+    calc_note: '* Расчёт по комиссиям 1–8 уровней. Реальные цифры могут отличаться.',
+    why_label: 'Преимущества',
+    why_title: 'Почему OnlyBrokers',
+    why1_title: 'Легальный бизнес',
+    why1_desc: 'Официальная платформа в сфере недвижимости. Прозрачная работа, договоры, белые выплаты.',
+    why2_title: 'Высокие чеки',
+    why2_desc: 'Недвижимость — продукт с высоким средним чеком. Даже небольшой процент = большие деньги.',
+    why3_title: 'Пассивный доход',
+    why3_desc: 'Привёл партнёра один раз — зарабатываешь с его сети постоянно, без дополнительных усилий.',
+    why4_title: 'Прозрачная аналитика',
+    why4_desc: 'Личный кабинет с подробной статистикой: клики, регистрации, сделки, начисления по уровням.',
+    why5_title: 'Быстрый старт',
+    why5_desc: 'Регистрация занимает 2 минуты. Никаких вложений, обучения или опыта в недвижимости не нужно.',
+    why6_title: 'Масштаб без границ',
+    why6_desc: 'Работай из любой точки мира, привлекай партнёров онлайн, масштабируй без потолка.',
+    proof_label: 'Результаты',
+    proof_title: 'Цифры говорят сами',
+    ps1: 'Активных партнёров',
+    ps2: 'Выплачено партнёрам (₽)',
+    ps3: 'Довольных партнёров',
+    ps4: 'Ср.доход/мес (₽)',
+    t1_text: 'За 3 месяца собрал команду из 47 человек. Пассивный доход от 8 уровней уже перекрывает мой основной заработок. Лучший оффер в нише недвижимости из всех, что я пробовал.',
+    t1_role: 'Арбитражник, Москва',
+    t2_text: 'Как риелтор, я наконец нашла способ монетизировать клиентов, которым не могу помочь лично. Теперь каждый отказ превращается в комиссию через партнёрскую сеть.',
+    t2_role: 'Риелтор, Санкт-Петербург',
+    t3_text: 'Разместил один пост на 80к подписчиков — за неделю 120 регистраций. Доход растёт каждый месяц, хотя пост написал однажды. OnlyBrokers — это то, что работает вдолгую.',
+    t3_role: 'Инфлюенсер, 80K подписчиков',
+    faq_label: 'Вопросы и ответы',
+    faq_title: 'Часто задаваемые вопросы',
+    faq1_q: 'Сколько стоит участие в реферальной программе?',
+    faq1_a: 'Участие абсолютно бесплатно. Нет никаких вступительных взносов, подписок или обязательных покупок. Регистрируйся и сразу начинай зарабатывать.',
+    faq2_q: 'Как начисляются комиссии за 8 уровней?',
+    faq2_a: 'Когда твой реферал (или реферал рефераль до 8-го уровня) участвует в сделке с недвижимостью, ты автоматически получаешь комиссию согласно структуре: 10% на 1 уровне, 5% на 2-м, 3% на 3-м и так далее до 0.5% на 8-м уровне. Все начисления отражаются в личном кабинете в реальном времени.',
+    faq3_q: 'Когда и как выводить деньги?',
+    faq3_a: 'Вывод доступен в любое время через личный кабинет. Поддерживаются банковские переводы, электронные кошельки и другие методы. Средства поступают в течение 1–3 рабочих дней после подтверждения.',
+    faq4_q: 'Нужен ли опыт в недвижимости или маркетинге?',
+    faq4_a: 'Нет. OnlyBrokers подходит всем: арбитражникам, блогерам, риелторам, обычным людям. Платформа предоставляет все необходимые материалы, инструкции и поддержку для быстрого старта.',
+    faq5_q: 'Это законно? OnlyBrokers — это MLM?',
+    faq5_a: 'Да, это абсолютно законно. OnlyBrokers — лицензированная платформа рекомендаций в сфере недвижимости. Многоуровневая реферальная структура — стандартная практика в индустрии. Никаких пирамид: доход основан исключительно на реальных сделках с недвижимостью.',
+    cta_urgency: '⏰ Ограниченный набор партнёров',
+    cta_h2: 'Начни зарабатывать<br>на недвижимости сегодня',
+    cta_sub: 'Присоединяйся к 1200+ партнёрам, которые уже строят пассивный доход с OnlyBrokers. Регистрация бесплатна и займёт 2 минуты.',
+    cta_btn: '🚀 Зарегистрироваться бесплатно',
+    cta_disc: 'Нажимая кнопку, вы соглашаетесь с условиями партнёрской программы. Доходы указаны в качестве ориентировочных.',
+    footer_join: 'Присоединиться',
+    footer_faq: 'FAQ',
+    footer_privacy: 'Конфиденциальность',
+    footer_terms: 'Условия',
+    footer_copy: '© 2024 OnlyBrokers. Все права защищены.',
+  },
+  en: {
+    nav_who: 'Who It\'s For',
+    nav_how: 'How It Works',
+    nav_levels: 'Levels',
+    nav_proof: 'Reviews',
+    nav_faq: 'FAQ',
+    nav_cta: 'Get Started',
+    hero_badge: 'Referral Program',
+    hero_h1: 'Earn from Real Estate<br>8 Levels Deep',
+    hero_sub: 'Join OnlyBrokers — the real estate recommendation platform with multi-level commissions. Bring partners and earn passively.',
+    stat1: 'partners',
+    stat2_num: '₽45,000',
+    stat2: 'avg income/month',
+    stat3: 'levels deep',
+    stat4_num: '₽0',
+    stat4: 'to start',
+    hero_cta1: '🚀 Register for Free',
+    hero_cta2: 'Learn More',
+    who_label: 'Target Audience',
+    who_title: 'This Is For You If You\'re...',
+    who1_title: 'Arbitrageur / Affiliate',
+    who1_pain: 'Tired of unstable offers with short lifecycles',
+    who1_gain: 'High EPC + 8-level passive income from every attracted partner',
+    who2_title: 'Realtor / Agent',
+    who2_pain: 'Missing clients you can\'t serve personally',
+    who2_gain: 'Monetize every lead — refer clients and earn a commission',
+    who3_title: 'Blogger / Influencer',
+    who3_pain: 'Unstable monetization: sponsored integrations come and go',
+    who3_gain: 'One post = permanent passive income for years ahead',
+    how_label: 'Simple & Clear',
+    how_title: 'How It Works',
+    how_sub: 'Three simple steps to your first income',
+    step1_title: 'Register',
+    step1_desc: 'Sign up for free using a referral link. No fees, no hidden payments — just opportunities.',
+    step2_title: 'Share',
+    step2_desc: 'Get your unique referral link and share it with your audience — on social media, websites, messengers.',
+    step3_title: 'Earn',
+    step3_desc: 'Receive commissions from every deal by your partners and their referrals up to 8 levels deep, automatically.',
+    levels_label: 'Commission Structure',
+    levels_title: '8 Levels of Income',
+    levels_sub: 'Earn not just from direct referrals, but from their partners — all the way down to level 8',
+    lvl_col1: 'Level',
+    lvl_col2: 'Who',
+    lvl_col3: 'Commission',
+    lvl1_who: 'Your direct referrals',
+    lvl2_who: 'Referrals of referrals',
+    lvl3_who: '3rd network level',
+    lvl4_who: '4th network level',
+    lvl5_who: '5th network level',
+    lvl6_who: '6th network level',
+    lvl7_who: '7th network level',
+    lvl8_who: '8th network level',
+    calc_title: '💰 Income Calculator',
+    calc_partners: 'Direct partners (level 1)',
+    calc_deal: 'Avg. deal value',
+    calc_deals_mo: 'Deals per month (per partner)',
+    calc_est: 'Estimated monthly income',
+    calc_note: '* Calculated across commission levels 1–8. Actual results may vary.',
+    why_label: 'Advantages',
+    why_title: 'Why OnlyBrokers',
+    why1_title: 'Fully Legal',
+    why1_desc: 'Official real estate platform. Transparent operations, contracts, and white-label payouts.',
+    why2_title: 'High Ticket Deals',
+    why2_desc: 'Real estate has a high average deal value. Even a small percentage equals big money.',
+    why3_title: 'Passive Income',
+    why3_desc: 'Bring a partner once — earn from their network indefinitely, without additional effort.',
+    why4_title: 'Transparent Analytics',
+    why4_desc: 'Personal dashboard with detailed stats: clicks, registrations, deals, level-by-level accruals.',
+    why5_title: 'Fast Start',
+    why5_desc: 'Registration takes 2 minutes. No investment, training, or real estate experience required.',
+    why6_title: 'Limitless Scale',
+    why6_desc: 'Work from anywhere in the world, attract partners online, scale without a ceiling.',
+    proof_label: 'Results',
+    proof_title: 'Numbers Speak for Themselves',
+    ps1: 'Active Partners',
+    ps2: 'Paid to Partners (₽)',
+    ps3: 'Satisfied Partners',
+    ps4: 'Avg. Income/Month (₽)',
+    t1_text: 'In 3 months I built a team of 47 people. Passive income from 8 levels already exceeds my main salary. Best offer in the real estate niche I\'ve ever tried.',
+    t1_role: 'Arbitrageur, Moscow',
+    t2_text: 'As a realtor, I finally found a way to monetize clients I can\'t serve personally. Now every rejection turns into a commission through the partner network.',
+    t2_role: 'Realtor, St. Petersburg',
+    t3_text: 'Posted once to 80k followers — got 120 registrations in a week. Income grows every month, yet I wrote the post just once. OnlyBrokers is something that works long-term.',
+    t3_role: 'Influencer, 80K followers',
+    faq_label: 'Q&A',
+    faq_title: 'Frequently Asked Questions',
+    faq1_q: 'How much does the referral program cost?',
+    faq1_a: 'Participation is completely free. No entry fees, subscriptions, or mandatory purchases. Register and start earning right away.',
+    faq2_q: 'How are 8-level commissions calculated?',
+    faq2_a: 'When your referral (or a referral\'s referral, up to level 8) participates in a real estate deal, you automatically receive a commission per the structure: 10% at level 1, 5% at level 2, 3% at level 3, down to 0.5% at level 8. All accruals are reflected in your dashboard in real time.',
+    faq3_q: 'When and how can I withdraw funds?',
+    faq3_a: 'Withdrawals are available at any time through your personal account. Bank transfers, e-wallets, and other methods are supported. Funds arrive within 1–3 business days after confirmation.',
+    faq4_q: 'Do I need real estate or marketing experience?',
+    faq4_a: 'No. OnlyBrokers suits everyone: arbitrageurs, bloggers, realtors, ordinary people. The platform provides all necessary materials, instructions, and support for a fast start.',
+    faq5_q: 'Is this legal? Is OnlyBrokers an MLM?',
+    faq5_a: 'Yes, it is completely legal. OnlyBrokers is a licensed real estate recommendation platform. The multi-level referral structure is standard practice in the industry. No pyramids — income is based exclusively on real estate transactions.',
+    cta_urgency: '⏰ Limited Partner Spots',
+    cta_h2: 'Start Earning from Real Estate<br>Today',
+    cta_sub: 'Join 1200+ partners already building passive income with OnlyBrokers. Registration is free and takes 2 minutes.',
+    cta_btn: '🚀 Register for Free',
+    cta_disc: 'By clicking the button, you agree to the affiliate program terms. Earnings shown are estimates.',
+    footer_join: 'Join Now',
+    footer_faq: 'FAQ',
+    footer_privacy: 'Privacy',
+    footer_terms: 'Terms',
+    footer_copy: '© 2024 OnlyBrokers. All rights reserved.',
+  }
+};
+
+// ── LANGUAGE ──
+let currentLang = localStorage.getItem('ob_lang') || 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('ob_lang', lang);
+  document.documentElement.lang = lang;
+  document.getElementById('btnRU').classList.toggle('active', lang === 'ru');
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  const copy = COPY[lang];
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (copy[key] !== undefined) {
+      el.innerHTML = copy[key];
+    }
+  });
+  calcEarnings();
+}
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ── FAQ ──
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── CALCULATOR ──
+function fmtNum(n) {
+  if (currentLang === 'ru') {
+    return '₽' + Math.round(n).toLocaleString('ru-RU');
+  }
+  return '₽' + Math.round(n).toLocaleString('en-US');
+}
+
+function fmtDeal(n) {
+  if (currentLang === 'ru') {
+    return '₽' + Math.round(n).toLocaleString('ru-RU');
+  }
+  return '₽' + Math.round(n).toLocaleString('en-US');
+}
+
+function calcEarnings() {
+  const L1 = parseInt(document.getElementById('slL1').value);
+  const deal = parseInt(document.getElementById('slDeal').value);
+  const dealsPerMo = parseInt(document.getElementById('slDeals').value);
+
+  document.getElementById('valL1').textContent = L1;
+  document.getElementById('valDeal').textContent = fmtDeal(deal);
+  document.getElementById('valDeals').textContent = dealsPerMo;
+
+  // Commission rates per level
+  const rates = [0.10, 0.05, 0.03, 0.02, 0.015, 0.01, 0.007, 0.005];
+  // Average referrals per person (assumed 3 for deeper levels)
+  const branchFactor = 3;
+
+  let totalIncome = 0;
+  let levelPartners = L1;
+  for (let lvl = 0; lvl < 8; lvl++) {
+    totalIncome += levelPartners * dealsPerMo * deal * rates[lvl];
+    levelPartners = Math.round(levelPartners * branchFactor);
+    if (levelPartners > 1000000) levelPartners = 1000000;
+  }
+
+  document.getElementById('calcOut').textContent = fmtNum(totalIncome);
+}
+
+// ── INTERSECTION OBSERVER (reveal) ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── COUNT-UP ──
+function animateCount(el) {
+  const target = parseInt(el.getAttribute('data-target'));
+  const duration = 1800;
+  const step = 16;
+  const increment = target / (duration / step);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current).toLocaleString();
+  }, step);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(e.target);
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+// ── INIT ──
+setLang(currentLang);
+calcEarnings();
+</script>
+</body>
+</html>
